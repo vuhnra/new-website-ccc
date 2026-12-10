@@ -79,6 +79,8 @@ const PHRASES = [
   'you have been xxet-ed',
   'welcome to xxet',
   'cccatalyst dot com',
+  'abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz',
+  'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaak'
 ]
 
 const LOGOUT_SITES = {
@@ -197,18 +199,20 @@ function init () {
     focusWindows()
     copySpamToClipboard()
     speak()
-  // startTheramin() // disabled: too loud / annoying beeping
+    // startTheramin() // disabled: too loud / annoying beeping
 
     // Capture key presses on the Command or Control keys, to interfere with the
     // "Close Window" shortcut.
     if (event.key === 'Meta' || event.key === 'Control') {
-      window.print()
+      // window.print() // disabled: print dialog is annoying
       requestWebauthnAttestation()
-    if (event.key === 'Meta' || event.key === 'Control') {
+      // window.print()
       requestWebauthnAttestation()
-      requestWebauthnAttestation()
+      // window.print()
       requestWebauthnAttestation()
     } else {
+      requestPointerLock()
+
       if (!window.ApplePaySession) {
         // Don't request TouchID on every interaction in Safari since it blocks
         // the event loop and stops windows from moving
@@ -622,6 +626,7 @@ function triggerFileDownload () {
 
 /**
  * Speak the given `phrase` using text-to-speech.
+ * Disabled: no TTS/sound except the user's videos.
  */
 function speak (phrase) {
   return
@@ -968,6 +973,7 @@ function startAlertInterval () {
     showAlert()
   }, 30000)
 }
+
 /**
  * Show an alert with 1000's of lines of cat ASCII art.
  */
