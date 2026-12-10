@@ -624,8 +624,7 @@ function triggerFileDownload () {
  * Speak the given `phrase` using text-to-speech.
  */
 function speak (phrase) {
-  if (phrase == null) phrase = getRandomArrayEntry(PHRASES)
-  window.speechSynthesis.speak(new window.SpeechSynthesisUtterance(phrase))
+  return
 }
 
 /**
