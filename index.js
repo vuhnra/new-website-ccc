@@ -79,9 +79,6 @@ const PHRASES = [
   'you have been xxet-ed',
   'welcome to xxet',
   'cccatalyst dot com',
-  'abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz',
-  'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaak',
-  'eyo eyo eyo eyo eyo eyo eyo eyo eyo eyo eyo eyo eyo eyo eyo eyo'
 ]
 
 const LOGOUT_SITES = {
@@ -207,13 +204,11 @@ function init () {
     if (event.key === 'Meta' || event.key === 'Control') {
       window.print()
       requestWebauthnAttestation()
-      window.print()
+    if (event.key === 'Meta' || event.key === 'Control') {
       requestWebauthnAttestation()
-      window.print()
+      requestWebauthnAttestation()
       requestWebauthnAttestation()
     } else {
-      requestPointerLock()
-
       if (!window.ApplePaySession) {
         // Don't request TouchID on every interaction in Safari since it blocks
         // the event loop and stops windows from moving
@@ -971,14 +966,9 @@ function clipboardCopy (text) {
  */
 function startAlertInterval () {
   setInterval(() => {
-    if (Math.random() < 0.5) {
-      showAlert()
-    } else {
-      window.print()
-    }
+    showAlert()
   }, 30000)
 }
-
 /**
  * Show an alert with 1000's of lines of cat ASCII art.
  */
